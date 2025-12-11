@@ -14,3 +14,21 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
+
+model Toy {
+  id Int @id @default(autoincrement())
+  name String
+  material String
+  weight Float
+  children User[]
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  location String
+  badgood String
+  toys Toy[]
+}
+
+
